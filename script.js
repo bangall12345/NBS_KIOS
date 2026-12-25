@@ -71,6 +71,7 @@ window.onload = async function() {
     }
 
     await loadProductsFromDB();
+    startProductRealtimeSync();
 
     // Lanjutkan pilihan nominal setelah pengunjung login.
     try {
@@ -105,6 +106,46 @@ async function loadProductsFromDB() {
     } catch (err) {
         container.innerHTML = `<div style="color:red;">Sistem Error: ${escapeHtml(err.message)}</div>`;
     }
+}
+
+// Sinkronisasi katalog dan stok lintas perangkat melalui Supabase Realtime.
+let productRealtimeChannel = null;
+function startProductRealtimeSync() {
+    if (productRealtimeChannel) return;
+    productRealtimeChannel = sb.channel('digivex-products-live')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, async () => {
+            await loadProductsFromDB();
+            // Perbarui stok di halaman nominal tanpa menghapus ID tujuan pelanggan.
+            if (selectedGame) {
+                const refreshed = dataGame.find(g => String(g.id) === String(selectedGame.id));
+                if (refreshed) {
+                    selectedGame = refreshed;
+                    const latestItems = Array.isArray(refreshed.items) ? refreshed.items : [];
+                    document.querySelectorAll('#gameNominalGrid .game-nominal-card').forEach(card => {
+                        const itemName = card.querySelector('strong')?.textContent || '';
+                        const item = latestItems.find(x => String(x.nama) === itemName);
+                        if (!item) return;
+                        const hasStock = Object.prototype.hasOwnProperty.call(item, 'stok');
+                        card.disabled = hasStock && Math.max(0, Number(item.stok) || 0) <= 0;
+                        card.classList.toggle('out-of-stock', card.disabled);
+                        let label = card.querySelector('.stock-label');
+                        if (hasStock && !label) { label = document.createElement('small'); label.className = 'stock-label'; card.append(label); }
+                        if (label) {
+                            if (hasStock) label.textContent = card.disabled ? 'Stok habis' : `Stok: ${Math.max(0, Number(item.stok) || 0)}`;
+                            else label.remove();
+                        }
+                    });
+                    if (selectedItem) {
+                        const latest = latestItems.find(x => String(x.nama) === selectedItem.nama);
+                        if (!latest || (Object.prototype.hasOwnProperty.call(latest, 'stok') && Number(latest.stok) <= 0)) {
+                            selectedItem = null;
+                            document.getElementById('gameOrderButton').disabled = true;
+                            document.getElementById('gameSelectionSummary').textContent = 'Stok berubah. Silakan pilih item yang tersedia.';
+                        }
+                    }
+                }
+            }
+        }).subscribe();
 }
 
 async function loadRiwayatFromDB() {
@@ -282,8 +323,18 @@ function bukaNominal(gameId) {
         card.type = 'button'; card.className = 'game-nominal-card'; card.dataset.index = String(i);
         const name = document.createElement('strong'); name.textContent = item.nama || 'Produk';
         const price = document.createElement('span'); price.textContent = formatRp(item.harga);
+        const hasStock = Object.prototype.hasOwnProperty.call(item, 'stok');
+        const stock = document.createElement('small');
+        stock.className = 'stock-label';
+        if (hasStock) {
+            const qty = Math.max(0, Number(item.stok) || 0);
+            stock.textContent = qty > 0 ? `Stok: ${qty}` : 'Stok habis';
+            if (qty <= 0) { card.disabled = true; card.classList.add('out-of-stock'); }
+        }
         card.append(name, price);
+        if (hasStock) card.append(stock);
         card.addEventListener('click', () => {
+            if (card.disabled) return;
             grid.querySelectorAll('.game-nominal-card').forEach(el => el.classList.remove('selected'));
             card.classList.add('selected');
             selectedItem = { nama: String(item.nama), harga: Number(item.harga) };

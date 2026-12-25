@@ -1111,3 +1111,8 @@ dialog.modal-overlay::backdrop{background:transparent}
 .inv-wa{display:block;text-align:center;text-decoration:none;margin-top:8px}
 .inv-actions{display:flex;gap:8px;margin:10px 0}.inv-ghost{flex:1;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;font-weight:700;font-size:12px;cursor:pointer}
 #invoiceModal .modal-content{max-height:88vh;overflow:auto}
+
+/* Label stok lintas perangkat */
+.game-nominal-card .stock-label{display:block;font-size:11px;color:#77e7b2;font-weight:700;margin-top:5px}
+.game-nominal-card.out-of-stock{opacity:.48;cursor:not-allowed;filter:grayscale(.5)}
+.game-nominal-card.out-of-stock .stock-label{color:#ff8d9a}

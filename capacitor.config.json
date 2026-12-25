@@ -1,0 +1,16 @@
+{
+  "appId": "id.nbskios.app",
+  "appName": "NBS KIOS",
+  "webDir": "www",
+  "server": {
+    "url": "https://bangall12345.github.io/digivex-store/",
+    "cleartext": false,
+    "allowNavigation": [
+      "bangall12345.github.io",
+      "*.supabase.co"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

@@ -4,9 +4,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://bopjwildqosplraxzpqz.supabase.co wss://bopjwildqosplraxzpqz.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="same-origin">
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-  <meta name="theme-color" content="#101223"><title>Masuk / Daftar — DIGIVEX STORE</title>
+  <meta name="theme-color" content="#101223"><title>Masuk / Daftar — NBS KIOS</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="icon" type="image/png" href="assets/digivex-logo-mark.png"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="stylesheet" href="style.css?v=24">
+  <link rel="icon" type="image/png" href="assets/nbs-kios-logo-mark.png"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="stylesheet" href="style.css?v=24">
   <style>
     *{box-sizing:border-box}.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(ellipse at 90% 0%,#30245f 0,transparent 42%),#101223}
     .auth-card{width:100%;max-width:440px;padding:26px;border:1px solid var(--border);border-radius:22px;background:#17172a;box-shadow:0 20px 60px #0005}
@@ -20,8 +20,8 @@
   </style>
 </head>
 <body><div id="toastContainer"><i id="toastIcon" class="fa-solid fa-circle-info"></i><span id="toastMessage"></span></div>
-<main class="auth-wrap"><section class="auth-card"><img class="auth-logo-img" src="assets/digivex-logo.png" alt="DIGIVEX STORE" width="720" height="164">
-  <h1 id="authTitle">Masuk ke DIGIVEX STORE</h1><p class="auth-sub" id="authSubtitle">Masuk menggunakan email dan password.</p>
+<main class="auth-wrap"><section class="auth-card"><img class="auth-logo-img" src="assets/nbs-kios-logo.png" alt="NBS KIOS" width="720" height="164">
+  <h1 id="authTitle">Masuk ke NBS KIOS</h1><p class="auth-sub" id="authSubtitle">Masuk menggunakan email dan password.</p>
   <form id="authForm">
     <div id="nameGroup" hidden><label class="auth-field" for="fullName">Nama lengkap</label><input class="auth-input" id="fullName" autocomplete="name" maxlength="80" placeholder="Masukkan nama lengkap"></div>
     <label class="auth-field" for="email">Email</label><input class="auth-input" id="email" type="email" autocomplete="email" required placeholder="nama@email.com">
@@ -39,7 +39,7 @@
 const sb=createDigivexClient(); let mode='login';
 const $=id=>document.getElementById(id);
 function message(text,isError=false){const el=$('authMessage');el.textContent=text;el.style.display='block';el.style.background=isError?'#4a202b':'#25213c';}
-function setMode(next){mode=next;const signup=mode==='signup';$('authTitle').textContent=signup?'Buat Akun DIGIVEX STORE':'Masuk ke DIGIVEX STORE';$('authSubtitle').textContent=signup?'Daftar menggunakan email dan password.':'Masuk menggunakan email dan password.';$('nameGroup').hidden=!signup;$('confirmGroup').hidden=!signup;$('fullName').required=signup;$('confirmPassword').required=signup;$('password').autocomplete=signup?'new-password':'current-password';$('submitBtn').textContent=signup?'DAFTAR SEKARANG':'MASUK';$('switchText').textContent=signup?'Sudah punya akun?':'Belum punya akun?';$('switchMode').textContent=signup?'Masuk di sini':'Daftar sekarang';$('authNote').textContent=signup?'Pendaftaran terhubung ke Supabase Auth dan tabel profiles. Akun baru otomatis menjadi pengguna biasa, bukan Admin.':'Login aman menggunakan Supabase Auth.';$('authMessage').style.display='none';}
+function setMode(next){mode=next;const signup=mode==='signup';$('authTitle').textContent=signup?'Buat Akun NBS KIOS':'Masuk ke NBS KIOS';$('authSubtitle').textContent=signup?'Daftar menggunakan email dan password.':'Masuk menggunakan email dan password.';$('nameGroup').hidden=!signup;$('confirmGroup').hidden=!signup;$('fullName').required=signup;$('confirmPassword').required=signup;$('password').autocomplete=signup?'new-password':'current-password';$('submitBtn').textContent=signup?'DAFTAR SEKARANG':'MASUK';$('switchText').textContent=signup?'Sudah punya akun?':'Belum punya akun?';$('switchMode').textContent=signup?'Masuk di sini':'Daftar sekarang';$('authNote').textContent=signup?'Pendaftaran terhubung ke Supabase Auth dan tabel profiles. Akun baru otomatis menjadi pengguna biasa, bukan Admin.':'Login aman menggunakan Supabase Auth.';$('authMessage').style.display='none';}
 $('switchMode').addEventListener('click',()=>setMode(mode==='login'?'signup':'login'));
 $('authForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('email').value.trim().toLowerCase(),password=$('password').value;
   $('submitBtn').disabled=true;$('submitBtn').textContent='MEMPROSES...';

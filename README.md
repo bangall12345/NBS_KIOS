@@ -1,4 +1,4 @@
-# DIGIVEX STORE
+# NBS KIOS
 
 Toko top-up (HTML/CSS/JS + Supabase, pembayaran QRIS manual). Pembeli bisa checkout **tanpa login**; login hanya opsional.
 
@@ -29,3 +29,15 @@ Toko top-up (HTML/CSS/JS + Supabase, pembayaran QRIS manual). Pembeli bisa check
   `curl -s https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 | openssl dgst -sha384 -binary | openssl base64 -A`
 - Halaman invoice tamu memakai token di tautan; jangan dibagikan ke orang lain.
 - Pola ID tujuan saat ini hanya angka (cocok untuk game ID). Untuk Steam/Roblox/pulsa, ubah regex di `create_guest_order`.
+
+## Aplikasi Android
+- Repository ini sudah disiapkan untuk membangun APK melalui GitHub Actions: tab **Actions** → **Build NBS KIOS APK** → **Run workflow**.
+- Setelah selesai, unduh artifact `NBS KIOS-STORE-APK` dari hasil workflow. APK debug dapat dipasang langsung di Android (aktifkan izin instalasi dari sumber ini).
+- Aplikasi Android memakai situs NBS KIOS yang sudah di-host di GitHub Pages; koneksi internet diperlukan. Perubahan situs yang dipublikasikan akan tampil di aplikasi.
+
+## Stok bersama (opsional, perlu aktivasi database)
+- Jalankan `supabase-stock-sync.sql` di Supabase SQL Editor setelah backup.
+- Saat mengedit item produk di Admin → Produk → Mode JSON, tambahkan `"stok": 25` pada setiap item.
+- Contoh: `[{"nama":"86 Diamond","harga":20000,"stok":25}]`.
+- Stok berkurang atomik saat pesanan dibuat, dan dikembalikan saat status pesanan diubah menjadi `Gagal`. Item lama tanpa properti `stok` tetap dianggap tidak dibatasi sampai admin menambahkan jumlah stok.
+- Supabase Realtime harus diaktifkan untuk tabel `products` (Database → Publications → supabase_realtime). Perubahan katalog/stok lalu diperbarui pada semua aplikasi yang sedang online.
