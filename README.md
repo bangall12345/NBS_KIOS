@@ -1,18 +1,26 @@
-# NBS KIOS — Aplikasi Kasir
+# NBS KIOS — Aplikasi Kasir & Stok Barang
 
-Paket sederhana NBS KIOS. Tidak ada folder cadangan atau file SQL DIGIVEX lama.
+Paket sederhana tanpa folder cadangan.
 
-## Isi
-- `index.html`: halaman kasir
-- `admin.html`: panel admin
-- `pos.js` dan `admin-pos.js`: fungsi kasir dan admin
-- `nbs-pos.css`: tampilan aplikasi
-- `supabase-config.js`: konfigurasi Supabase
-- `nbs-kios-pos.sql`: satu-satunya SQL untuk menambahkan tabel POS
+## Fitur
+- Kasir, keranjang, metode pembayaran dan struk.
+- Tambah/edit barang, kategori, barcode, harga modal dan harga jual.
+- Stok masuk dengan jumlah, harga modal opsional, pemasok dan catatan.
+- Stok berkurang otomatis setelah transaksi berhasil.
+- Riwayat pergerakan stok, penjualan, pengeluaran dan laporan.
+- Sinkronisasi produk/stok melalui Supabase Realtime.
 
-## Sebelum dipakai
-1. Periksa URL dan publishable key di `supabase-config.js`.
-2. Di Supabase SQL Editor, jalankan `nbs-kios-pos.sql` satu kali saja.
-3. Upload semua isi folder ini langsung ke root repository GitHub Pages.
+## Update GitHub Pages
+1. Backup file repository yang sedang aktif.
+2. Upload dan timpa file dari paket ini ke root repository (jangan buat folder bertingkat).
+3. Tunggu GitHub Pages selesai deploy.
 
-SQL POS menambahkan tabel dengan awalan `pos_`; tidak dimaksudkan untuk menghapus tabel DIGIVEX lama. Tetap lakukan backup database sebelum perubahan database.
+## Update Supabase
+Jalankan `nbs-kios-pos.sql` di SQL Editor. Skrip ini memakai `CREATE TABLE IF NOT EXISTS`, menambah tabel `pos_stock_movements` dan fungsi stok masuk, serta memperbarui fungsi transaksi agar penjualan tercatat di riwayat stok. Skrip tidak menghapus tabel atau data DIGIVEX lama. Jalankan setelah backup database.
+
+## Catatan penting
+- Login admin masih memerlukan akun admin dan MFA/Authenticator (AAL2), sesuai pengaturan keamanan saat ini.
+- Barang baru bisa dibuat dari Admin → Barang → Tambah Barang.
+- Barang datang lagi dicatat dari Admin → Stok Masuk. Jangan mengedit stok barang lama melalui form edit; perubahan stok lama dilakukan lewat Stok Masuk agar tercatat.
+- Pastikan `supabase-config.js` berisi URL dan anon key proyek Supabase milik sendiri. Jangan pernah memasukkan service-role key ke browser.
+- Tes transaksi dengan barang contoh sebelum dipakai untuk penjualan sungguhan.
