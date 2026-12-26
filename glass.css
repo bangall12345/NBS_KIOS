@@ -1,0 +1,53 @@
+/* Liquid Glass — memakai warna asli champagne gold + ivory */
+html{background:linear-gradient(165deg,#fbf8f0,#efe4c8 55%,#e2cd9b) fixed;min-height:100%}
+body{background:transparent;min-height:100vh;isolation:isolate}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;pointer-events:none;animation:apung 14s ease-in-out infinite alternate}
+body::before{width:78vmax;height:78vmax;left:-34vmax;top:-20vmax;background:radial-gradient(circle,#c5a45ecc,#c5a45e66 45%,transparent 68%)}
+body::after{width:70vmax;height:70vmax;right:-30vmax;bottom:-18vmax;background:radial-gradient(circle,#b18a3cb3,#e8d39e80 45%,transparent 68%);animation-delay:-7s}
+@keyframes apung{to{transform:translate(9vmax,7vmax) scale(1.15)}}
+
+.panel,.top,.kpi,.platform-stat,.side-drawer,.modal,.sheet>div{
+  background:linear-gradient(145deg,rgba(255,254,250,.66),rgba(255,250,236,.38));
+  border:1px solid rgba(255,255,255,.75);
+  -webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(18px) saturate(165%);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -10px 24px -18px #b18a3c80,0 18px 40px -22px rgba(61,48,25,.42)}
+.side-drawer,.modal,.sheet>div{background:rgba(255,252,244,.82)}
+.product,.cart-row,.chip,.view .admin-grid .kpi,.tab,.drawer-link>span{background:rgba(255,254,250,.5);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 6px 16px -12px #3d301973}
+.btn:not(.primary),.top .btn,.menu-toggle{background:rgba(255,254,250,.55);border-color:#fff;box-shadow:inset 0 1px 0 #fff,0 6px 14px -10px #3d301980}
+.field,.search{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.9);box-shadow:inset 0 2px 6px #3d301914}
+.chip.active,.tab.active{background:#3b3224;border-color:#6a5a3d}
+#lowCard{background:rgba(255,240,214,.65)}
+.admin-grid.five .kpi:first-child{background:linear-gradient(135deg,#4a3b22e6,#2c261dd9)}
+.grand{background:linear-gradient(115deg,#3b3224e6,#211c15d9);box-shadow:inset 0 1px 0 #ffffff40}
+.btn.primary{box-shadow:inset 0 1px 0 #ffffff80,0 12px 22px -12px #9d762e}
+.tabs{background:transparent}
+.botnav{background:rgba(48,41,30,.72);border:1px solid #ffffff40;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.cartbar:not([hidden]){background:rgba(48,41,30,.8);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+@media print{html{background:#fff}body::before,body::after{display:none}}
+
+/* Menu baru: tombol grid */
+.menu-toggle{font-size:0}
+.menu-toggle::before{content:"";display:block;width:6px;height:6px;margin:auto;border-radius:2px;background:#8c6b2f;transform:translate(-5px,-5px);box-shadow:10px 0 #8c6b2f,0 10px #8c6b2f,10px 10px #8c6b2f}
+
+/* Menu utama: panel kaca dari bawah berisi ubin */
+.side-drawer{inset:auto 0 0 0;width:auto;max-width:520px;max-height:85dvh;margin:auto;border-radius:32px 32px 0 0;padding:26px 18px calc(20px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:10px;transform:translateY(105%)}
+.side-drawer.open{transform:none}
+.side-drawer::before{content:"";position:absolute;top:10px;left:calc(50% - 22px);width:44px;height:5px;border-radius:9px;background:#b18a3c66}
+.drawer-head,.drawer-caption,.drawer-foot{grid-column:1/-1}
+.drawer-head{padding:0 0 12px;margin:0}.drawer-caption,.drawer-foot{display:none}
+.drawer-link{flex-direction:column;justify-content:flex-start;gap:8px;padding:14px 6px;border-radius:22px;text-align:center;font-size:12px;background:rgba(255,255,255,.6);border:1px solid #fff;box-shadow:0 10px 20px -16px #3d3019}
+.drawer-link>span{width:52px;height:52px;border-radius:18px;background:linear-gradient(145deg,#e8d39e,#b18a3c);color:#fff;border:0}
+.drawer-link i{display:none}
+.drawer-link.active,.drawer-link:hover{background:#3b3224;color:#f0dfb4}
+
+/* Dock bawah */
+@media(max-width:900px){
+ .botnav{display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:6px 8px;border-radius:30px;background:rgba(255,253,246,.7);border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,0 16px 34px -12px #3d301966}
+ .botnav button,.botnav .on{flex-direction:column;gap:2px;height:52px;background:none;color:#827a6c;border-radius:20px;font-size:10px}
+ .botnav span,.botnav .on span{max-width:none}
+ .botnav .on{background:#b18a3c24;color:#795a23}
+ .botnav .scan-fab{width:64px;height:64px;justify-self:center;margin-top:-26px;border-radius:50%;background:linear-gradient(145deg,#d8bd7a,#977838);color:#fff;border:4px solid #fffaf0;box-shadow:0 12px 22px -8px #977838}
+ .botnav .scan-fab span{display:none}
+}
