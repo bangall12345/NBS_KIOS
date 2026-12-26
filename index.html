@@ -1,1 +1,63 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#087b52"><title>NBS KIOS — Kasir</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="nbs-pos.css"></head><body><main class="app"><header class="top"><div class="brand"><div class="mark">N</div><div><b>NBS KIOS</b><small>Aplikasi Kasir & Stok Barang</small></div></div><div class="actions"><a class="btn" href="admin.html">Admin</a><button class="btn" id="logoutBtn">Keluar</button></div></header><section class="layout"><div class="panel"><div class="section-head"><h2>Pilih Barang</h2><span class="muted" id="userLabel">Memeriksa akun…</span></div><input id="search" class="search" placeholder="Cari nama barang / barcode…" autocomplete="off"><div class="actions" style="margin:10px 0"><button class="btn" id="scanBtn">▣ Scan barcode</button><button class="btn" id="refreshBtn">↻ Perbarui stok</button></div><div class="scanner" id="scanner"><video id="video" playsinline></video><button class="btn danger full" id="stopScan">Tutup kamera</button></div><div class="categories" id="categories"></div><div class="products" id="products"><div class="empty">Memuat barang…</div></div></div><aside class="panel cart"><div class="section-head"><h2>Keranjang</h2><button class="btn danger" id="clearCart">Kosongkan</button></div><div id="cartList" class="cart-list"><div class="empty">Belum ada barang dipilih.</div></div><div class="totals"><div class="total-line"><span class="muted">Jumlah item</span><b id="itemCount">0</b></div><div class="total-line grand"><span>Total</span><b id="grandTotal">Rp0</b></div><select id="payment" class="field"><option>Tunai</option><option>QRIS</option><option>Transfer</option><option>Debit</option></select><input id="customer" class="field" placeholder="Nama pelanggan (opsional)"><button class="btn primary full" id="checkoutBtn">Selesaikan Transaksi</button><small class="muted">Stok dikurangi otomatis setelah transaksi berhasil tersimpan.</small></div></aside></section></main><div id="toast" class="toast"></div><div id="receipt" class="receipt"><div class="receipt-paper" id="receiptBody"></div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script><script src="supabase-config.js"></script><script src="pos.js"></script><script>if('serviceWorker'in navigator){addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}));}</script></body></html>
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#087b52">
+  <title>NBS KIOS — Kasir</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="nbs-pos.css">
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="brand"><div class="mark">N</div><div><b>NBS KIOS</b><small>Aplikasi Kasir &amp; Stok Barang</small></div></div>
+    <div class="actions"><a class="btn" href="admin.html">Admin</a><button class="btn" id="logoutBtn">Keluar</button></div>
+  </header>
+  <section class="layout">
+    <div class="panel">
+      <div class="section-head"><h2>Pilih Barang</h2><span class="muted" id="userLabel">Memeriksa akun…</span></div>
+      <input id="search" class="search" placeholder="Cari nama barang, atau scan barcode lalu Enter…" autocomplete="off">
+      <div class="actions tools">
+        <button class="btn" id="scanBtn" hidden>▣ Scan kamera</button>
+        <button class="btn" id="refreshBtn">↻ Perbarui stok</button>
+      </div>
+      <div class="scanner" id="scanner"><video id="video" playsinline></video><button class="btn danger full" id="stopScan">Tutup kamera</button></div>
+      <div class="categories" id="categories"></div>
+      <div class="products" id="products"><div class="empty">Memuat barang…</div></div>
+    </div>
+    <aside class="panel cart">
+      <div class="section-head"><h2>Keranjang</h2><button class="btn danger" id="clearCart">Kosongkan</button></div>
+      <div id="cartList" class="cart-list"></div>
+      <div class="totals">
+        <div class="total-line"><span class="muted">Jumlah item</span><b id="itemCount">0</b></div>
+        <div class="total-line"><span class="muted">Subtotal</span><b id="subtotal">Rp0</b></div>
+        <input id="discount" class="field" type="number" min="0" inputmode="numeric" placeholder="Diskon (Rp)">
+        <div class="total-line grand"><span>Total</span><b id="grandTotal">Rp0</b></div>
+        <select id="payment" class="field" aria-label="Metode pembayaran"><option>Tunai</option><option>QRIS</option><option>Transfer</option><option>Debit</option></select>
+        <div id="cashBox" class="cash-box">
+          <input id="paid" class="field" type="number" min="0" inputmode="numeric" placeholder="Uang diterima (Rp)">
+          <div class="quick-cash" id="quickCash"></div>
+          <div class="total-line change"><span id="changeLabel">Kembalian</span><b id="change">Rp0</b></div>
+        </div>
+        <input id="customer" class="field" placeholder="Nama pelanggan (opsional)">
+        <button class="btn primary full" id="checkoutBtn" disabled>Selesaikan Transaksi</button>
+      </div>
+    </aside>
+  </section>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<div id="receipt" class="receipt">
+  <div class="receipt-box">
+    <div class="receipt-paper" id="receiptBody"></div>
+    <div class="receipt-actions"><button class="btn primary" id="printReceipt">Cetak</button><button class="btn" id="closeReceipt">Tutup</button></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
+<script src="supabase-config.js"></script>
+<script src="common.js"></script>
+<script src="pos.js"></script>
+</body>
+</html>

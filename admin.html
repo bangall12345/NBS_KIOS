@@ -1,1 +1,172 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#087b52"><title>NBS KIOS — Admin</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="nbs-pos.css"></head><body><main class="app"><header class="top"><div class="brand"><div class="mark">N</div><div><b>NBS KIOS</b><small>Panel Admin & Laporan</small></div></div><div class="actions"><a class="btn" href="index.html">← Kasir</a><button class="btn" id="logoutBtn">Keluar</button></div></header><section id="loginPanel" class="panel login" hidden><h2>Login Admin</h2><p class="muted">Masuk dengan akun admin NBS KIOS.</p><form id="loginForm" class="form-grid"><label class="wide">Email<input class="field" id="email" type="email" required></label><label class="wide">Password<input class="field" id="password" type="password" required></label><button class="btn primary wide">Masuk</button></form></section><section id="mfaPanel" class="panel login" hidden><h2>Verifikasi Keamanan Admin</h2><p id="mfaHelp" class="muted">Verifikasi kode authenticator 6 digit.</p><div id="mfaEnroll" hidden><p class="muted">Pindai QR ini dengan aplikasi authenticator. Simpan kode rahasia di tempat aman.</p><img id="mfaQr" alt="QR authenticator" style="width:180px;height:180px;background:#fff;padding:8px;border-radius:12px"><p><code id="mfaSecret" style="word-break:break-all"></code></p><a id="mfaOpen" class="btn" href="#">Buka aplikasi authenticator</a></div><form id="mfaForm" class="form-grid"><label class="wide">Kode 6 digit<input id="mfaCode" class="field" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label><button class="btn primary wide">Verifikasi</button></form><button id="mfaLogout" class="btn danger full" style="margin-top:10px">Keluar</button></section><section id="dashboard" hidden><div class="admin-grid"><div class="kpi"><small>Penjualan hari ini</small><b id="kSales">Rp0</b></div><div class="kpi"><small>Transaksi hari ini</small><b id="kCount">0</b></div><div class="kpi"><small>Keuntungan hari ini</small><b id="kProfit">Rp0</b></div><div class="kpi"><small>Barang aktif</small><b id="kProducts">0</b></div></div><div class="tabs"><button class="tab active" data-view="inventory">📦 Barang</button><button class="tab" data-view="stockin">⬆ Stok Masuk</button><button class="tab" data-view="stockhistory">🧾 Riwayat Stok</button><button class="tab" data-view="sales">🛒 Penjualan</button><button class="tab" data-view="expenses">💸 Pengeluaran</button><button class="tab" data-view="reports">📊 Laporan</button></div><section id="view-inventory" class="view active panel"><div class="section-head"><div><h2>Kelola Barang</h2><p class="muted">Tambah barang baru, atur harga dan stok awal.</p></div><button class="btn primary" id="newProduct">＋ Tambah Barang</button></div><div class="table-wrap"><table><thead><tr><th>Barang</th><th>Kategori</th><th>Barcode</th><th>Stok</th><th>Modal</th><th>Harga jual</th><th>Aksi</th></tr></thead><tbody id="productRows"></tbody></table></div></section><section id="view-stockin" class="view panel"><div class="section-head"><div><h2>Barang Masuk</h2><p class="muted">Catat stok baru saat belanja barang dari pemasok.</p></div></div><form id="stockInForm" class="form-grid stock-form"><label class="wide">Pilih barang<select id="stockProduct" class="field" required><option value="">Pilih barang…</option></select></label><label>Jumlah masuk<input id="stockQty" class="field" type="number" min="1" step="1" required placeholder="Contoh: 24"></label><label>Harga modal per barang (opsional)<input id="stockCost" class="field" type="number" min="0" step="1" placeholder="Kosongkan jika tidak berubah"></label><label class="wide">Asal barang / pemasok<input id="stockSupplier" class="field" placeholder="Contoh: Grosir / sales Aqua"></label><label class="wide">Catatan<input id="stockNote" class="field" placeholder="Contoh: pembelian stok mingguan"></label><button class="btn primary wide">＋ Simpan Stok Masuk</button></form><p class="muted">Stok akan bertambah otomatis setelah pencatatan berhasil.</p></section><section id="view-stockhistory" class="view panel"><div class="section-head"><div><h2>Riwayat Pergerakan Stok</h2><p class="muted">Catatan stok masuk dan stok yang terjual.</p></div><button class="btn" id="reloadStock">Perbarui</button></div><div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Barang</th><th>Jenis</th><th>Jumlah</th><th>Catatan</th></tr></thead><tbody id="stockRows"></tbody></table></div></section><section id="view-sales" class="view panel"><div class="section-head"><h2>Riwayat Penjualan</h2><button class="btn" id="reloadSales">Perbarui</button></div><div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Nomor</th><th>Pelanggan</th><th>Metode</th><th>Total</th><th>Laba</th></tr></thead><tbody id="salesRows"></tbody></table></div></section><section id="view-expenses" class="view panel"><h2>Catat Pengeluaran</h2><form id="expenseForm" class="form-grid"><label>Nama pengeluaran<input id="expenseName" class="field" required placeholder="Contoh: belanja stok"></label><label>Jumlah (Rp)<input id="expenseAmount" class="field" type="number" min="1" required></label><label class="wide">Catatan<input id="expenseNote" class="field"></label><button class="btn primary">Simpan Pengeluaran</button></form><div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>Waktu</th><th>Nama</th><th>Catatan</th><th>Jumlah</th></tr></thead><tbody id="expenseRows"></tbody></table></div></section><section id="view-reports" class="view panel"><h2>Ringkasan Laporan</h2><div class="admin-grid"><div class="kpi"><small>Omzet keseluruhan</small><b id="rRevenue">Rp0</b></div><div class="kpi"><small>Laba kotor</small><b id="rProfit">Rp0</b></div><div class="kpi"><small>Total pengeluaran</small><b id="rExpense">Rp0</b></div><div class="kpi"><small>Estimasi laba bersih</small><b id="rNet">Rp0</b></div></div><p class="muted">Laporan dihitung dari transaksi kasir NBS KIOS yang tersimpan. Riwayat DIGIVEX lama tetap terpisah dan tidak dihapus.</p></section></section></main><div id="toast" class="toast"></div><div id="productModal" class="modal-back"><div class="modal"><div class="section-head"><h2 id="modalTitle">Tambah Barang</h2><button class="btn" id="closeModal">✕</button></div><form id="productForm" class="form-grid"><input id="pId" type="hidden"><label class="wide">Nama barang<input id="pName" class="field" required></label><label>Kategori<input id="pCategory" class="field" required placeholder="Minuman / Sembako"></label><label>Barcode<input id="pBarcode" class="field"></label><label class="wide stock-start-field"><span>Jumlah stok awal <strong class="required-mark">*</strong></span><input id="pStock" class="field" type="number" min="0" step="1" inputmode="numeric" placeholder="Contoh: 24" required><small>Isi jumlah barang yang tersedia sekarang. Setelah disimpan, stok langsung masuk dan barang bisa dijual di halaman Kasir.</small></label><label>Harga modal<input id="pCost" class="field" type="number" min="0" required></label><label class="wide">Harga jual<input id="pPrice" class="field" type="number" min="1" required></label><button class="btn primary wide">Simpan Barang</button></form></div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script><script src="supabase-config.js"></script><script src="admin-pos.js"></script><script>if('serviceWorker'in navigator){addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}));}</script></body></html>
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#087b52">
+  <title>NBS KIOS — Admin</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="nbs-pos.css">
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="brand"><div class="mark">N</div><div><b>NBS KIOS</b><small>Panel Admin &amp; Laporan</small></div></div>
+    <div class="actions"><a class="btn" href="index.html">← Kasir</a><button class="btn" id="logoutBtn">Keluar</button></div>
+  </header>
+
+  <section id="loginPanel" class="panel login" hidden>
+    <h2>Login</h2><p class="muted">Masuk dengan akun admin NBS KIOS.</p>
+    <form id="loginForm" class="form-grid">
+      <label class="wide">Email<input class="field" id="email" type="email" autocomplete="username" required></label>
+      <label class="wide">Password<input class="field" id="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn primary wide">Masuk</button>
+    </form>
+  </section>
+
+  <section id="mfaPanel" class="panel login" hidden>
+    <h2>Verifikasi Keamanan Admin</h2><p id="mfaHelp" class="muted">Verifikasi kode authenticator 6 digit.</p>
+    <div id="mfaEnroll" hidden>
+      <p class="muted">Pindai QR ini dengan aplikasi authenticator. Simpan kode rahasia di tempat aman.</p>
+      <img id="mfaQr" class="qr" alt="QR authenticator">
+      <p><code id="mfaSecret"></code></p><a id="mfaOpen" class="btn" href="#">Buka aplikasi authenticator</a>
+    </div>
+    <form id="mfaForm" class="form-grid">
+      <label class="wide">Kode 6 digit<input id="mfaCode" class="field" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+      <button class="btn primary wide">Verifikasi</button>
+    </form>
+    <button id="mfaLogout" class="btn danger full">Keluar</button>
+  </section>
+
+  <section id="dashboard" hidden>
+    <div class="admin-grid five">
+      <div class="kpi" ><small>Penjualan hari ini</small><b id="kSales">0</b></div><div class="kpi" ><small>Transaksi hari ini</small><b id="kCount">0</b></div><div class="kpi" ><small>Laba kotor hari ini</small><b id="kProfit">0</b></div><div class="kpi" ><small>Barang aktif</small><b id="kProducts">0</b></div><div class="kpi" id="lowCard" role="button" tabindex="0"><small>Stok menipis ›</small><b id="kLow">0</b></div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-view="inventory">📦 Barang</button>
+      <button class="tab" data-view="photo">📷 Foto Stok</button>
+      <button class="tab" data-view="stock">⬆ Stok</button>
+      <button class="tab" data-view="sales">🛒 Penjualan</button>
+      <button class="tab" data-view="expenses">💸 Pengeluaran</button>
+      <button class="tab" data-view="reports">📊 Laporan</button>
+      <button class="tab" data-view="settings">⚙ Struk</button>
+    </div>
+
+    <section id="view-inventory" class="view active panel">
+      <div class="section-head"><h2>Kelola Barang</h2><button class="btn primary" id="newProduct">＋ Tambah Barang</button></div>
+      <div class="toolbar"><input id="productSearch" class="field" placeholder="Cari barang…">
+        <select id="productFilter" class="field"><option value="active">Barang aktif</option><option value="low">Stok menipis</option><option value="inactive">Nonaktif</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>Barang</th><th>Kategori</th><th>Barcode</th><th>Stok</th><th>Modal</th><th>Harga jual</th><th>Aksi</th></tr></thead><tbody id="productRows"></tbody></table></div>
+    </section>
+
+    <section id="view-photo" class="view panel">
+      <h2>Foto Barang &amp; Stok Masuk</h2>
+      <form id="photoForm" class="form-grid stock-form">
+        <label class="wide photo-pick"><span>📷 Ambil foto barang</span><input id="photoFile" type="file" accept="image/*" capture="environment" required><img id="photoPreview" alt="Pratinjau foto" hidden></label>
+        <label class="wide">Barang<select id="photoProduct" class="field"></select></label>
+        <div id="photoNew" class="wide form-grid">
+          <label class="wide">Nama barang<input id="photoName" class="field"></label>
+          <label class="wide">Kategori<input id="photoCategory" class="field" list="categoryList"></label>
+          <label>Harga modal<input id="photoCost" class="field" type="number" min="0"></label>
+          <label>Harga jual<input id="photoPrice" class="field" type="number" min="1"></label>
+          <label class="wide">Barcode (opsional)<input id="photoBarcode" class="field"></label>
+        </div>
+        <label class="wide">Jumlah masuk<input id="photoQty" class="field" type="number" min="1" max="100000" step="1" inputmode="numeric" required></label>
+        <button class="btn primary wide">＋ Simpan ke Stok</button>
+      </form>
+    </section>
+
+    <section id="view-stock" class="view panel">
+      <h2>Barang Masuk</h2>
+      <form id="stockInForm" class="form-grid stock-form">
+        <label class="wide">Pilih barang<select id="stockProduct" class="field" required></select></label>
+        <label>Jumlah masuk<input id="stockQty" class="field" type="number" min="1" step="1" required></label>
+        <label>Harga modal per barang (opsional)<input id="stockCost" class="field" type="number" min="0" step="1" placeholder="Kosongkan jika tidak berubah"></label>
+        <label>Pemasok<input id="stockSupplier" class="field"></label>
+        <label>Catatan<input id="stockNote" class="field"></label>
+        <button class="btn primary wide">＋ Simpan Stok Masuk</button>
+      </form>
+      <h2>Koreksi Stok</h2>
+      <p class="muted">Untuk stok opname, barang rusak, kedaluwarsa, atau hilang. Isi jumlah yang <b>benar-benar ada</b>.</p>
+      <form id="adjustForm" class="form-grid stock-form">
+        <label class="wide">Pilih barang<select id="adjustProduct" class="field" required></select></label>
+        <label>Jumlah sebenarnya<input id="adjustQty" class="field" type="number" min="0" step="1" required></label>
+        <label>Alasan<input id="adjustReason" class="field" required placeholder="Contoh: 2 botol pecah"></label>
+        <button class="btn primary wide">Simpan Koreksi</button>
+      </form>
+      <h2>Riwayat Pergerakan Stok</h2>
+      <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Barang</th><th>Jenis</th><th>Jumlah</th><th>Sisa</th><th>Catatan</th></tr></thead><tbody id="stockRows"></tbody></table></div>
+    </section>
+
+    <section id="view-sales" class="view panel">
+      <div class="section-head"><h2>Riwayat Penjualan</h2><button class="btn" id="reloadSales">Perbarui</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Nomor</th><th>Pelanggan</th><th>Metode</th><th>Total</th><th>Laba</th><th>Aksi</th></tr></thead><tbody id="salesRows"></tbody></table></div>
+      <button class="btn full" id="moreSales" hidden>Tampilkan lebih banyak</button>
+    </section>
+
+    <section id="view-expenses" class="view panel">
+      <h2>Catat Pengeluaran</h2>
+      <p class="muted">Untuk biaya seperti listrik, sewa, plastik, gaji. <b>Belanja barang dagangan jangan dicatat di sini</b> (catat di Stok Masuk), karena modalnya sudah dipotong dari laba.</p>
+      <form id="expenseForm" class="form-grid">
+        <label>Nama pengeluaran<input id="expenseName" class="field" required placeholder="Contoh: listrik"></label>
+        <label>Jumlah (Rp)<input id="expenseAmount" class="field" type="number" min="1" required></label>
+        <label class="wide">Catatan<input id="expenseNote" class="field"></label>
+        <button class="btn primary">Simpan Pengeluaran</button>
+      </form>
+      <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Nama</th><th>Catatan</th><th>Jumlah</th><th>Aksi</th></tr></thead><tbody id="expenseRows"></tbody></table></div>
+    </section>
+
+    <section id="view-reports" class="view panel">
+      <div class="section-head"><h2>Laporan</h2><button class="btn" id="exportCsv">⬇ Unduh CSV</button></div>
+      <div class="toolbar"><select id="period" class="field"><option value="today">Hari ini</option><option value="7">7 hari terakhir</option><option value="month">Bulan ini</option><option value="all">Semua waktu</option><option value="custom">Pilih tanggal</option></select>
+        <div id="customDates" class="actions" hidden><input type="date" id="dateFrom" class="field" aria-label="Dari tanggal"><input type="date" id="dateTo" class="field" aria-label="Sampai tanggal"></div></div>
+      <div class="admin-grid"><div class="kpi" ><small>Omzet</small><b id="rRevenue">0</b></div><div class="kpi" ><small>Laba kotor</small><b id="rProfit">0</b></div><div class="kpi" ><small>Pengeluaran</small><b id="rExpense">0</b></div><div class="kpi" ><small>Laba bersih (estimasi)</small><b id="rNet">0</b></div></div>
+      <p class="muted" id="rSummary"></p>
+      <h3>Barang terlaris</h3><div class="table-wrap"><table><thead><tr><th>Barang</th><th>Terjual</th><th>Nilai (sebelum diskon)</th></tr></thead><tbody id="topRows"></tbody></table></div>
+      <h3>Per metode pembayaran</h3><div class="table-wrap"><table><thead><tr><th>Metode</th><th>Transaksi</th><th>Total</th></tr></thead><tbody id="methodRows"></tbody></table></div>
+    </section>
+
+    <section id="view-settings" class="view panel">
+      <h2>Isi Struk</h2>
+      <form id="settingsForm" class="form-grid">
+        <label class="wide">Nama toko<input id="sName" class="field" required maxlength="60"></label>
+        <label class="wide">Alamat<input id="sAddress" class="field" maxlength="160"></label>
+        <label>No. HP / WhatsApp<input id="sPhone" class="field" maxlength="30"></label>
+        <label>Pesan bawah struk<input id="sFooter" class="field" maxlength="120"></label>
+        <button class="btn primary wide">Simpan</button>
+      </form>
+    </section>
+  </section>
+</main>
+
+<div id="productModal" class="modal-back">
+  <div class="modal">
+    <div class="section-head"><h2 id="modalTitle">Tambah Barang</h2><button class="btn" id="closeModal" type="button">✕</button></div>
+    <form id="productForm" class="form-grid">
+      <input id="pId" type="hidden">
+      <label class="wide">Nama barang<input id="pName" class="field" required></label>
+      <label>Kategori<input id="pCategory" class="field" required list="categoryList" placeholder="Minuman / Sembako"></label><datalist id="categoryList"></datalist>
+      <label>Barcode<input id="pBarcode" class="field"></label>
+      <label>Stok awal<input id="pStock" class="field" type="number" min="0" step="1" required><small id="stockHint"></small></label>
+      <label>Peringatan stok menipis<input id="pMin" class="field" type="number" min="0" step="1" required></label>
+      <label>Harga modal<input id="pCost" class="field" type="number" min="0" required></label>
+      <label>Harga jual<input id="pPrice" class="field" type="number" min="1" required></label>
+      <button class="btn primary wide">Simpan Barang</button>
+    </form>
+  </div>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<div id="receipt" class="receipt">
+  <div class="receipt-box">
+    <div class="receipt-paper" id="receiptBody"></div>
+    <div class="receipt-actions"><button class="btn primary" id="printReceipt">Cetak</button><button class="btn" id="closeReceipt">Tutup</button></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
+<script src="supabase-config.js"></script>
+<script src="common.js"></script>
+<script src="admin-pos.js"></script>
+</body>
+</html>
