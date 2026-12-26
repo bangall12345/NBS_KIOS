@@ -164,6 +164,8 @@
     <div class="section-head"><h2 id="modalTitle">Tambah Barang</h2><button class="btn" id="closeModal" type="button">✕</button></div>
     <form id="productForm" class="form-grid">
       <label class="wide">🖼️ Foto produk (dari galeri)<input id="pPhoto" class="field" type="file" accept="image/*"></label>
+      <label class="wide">🚬 Eceran dari bungkus<select id="pPack" class="field"></select></label>
+      <label class="wide">Isi batang per bungkus<input id="pPackSize" class="field" type="number" min="2" max="100" inputmode="numeric" placeholder="mis. 16"></label>
       <input id="pId" type="hidden">
       <label class="wide">Nama barang<input id="pName" class="field" required></label>
       <label>Kategori<input id="pCategory" class="field" required list="categoryList" placeholder="Minuman / Sembako"></label><datalist id="categoryList"></datalist>

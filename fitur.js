@@ -56,7 +56,7 @@
     });
     const share = el('button', 'btn full', '🛒 Kirim daftar belanja ke WhatsApp');
     share.onclick = () => {
-      const low = products.filter(p => p.active && p.stock <= p.min_stock);
+      const low = products.filter(p => p.active && !p.pack_id && p.stock <= p.min_stock);
       if (!low.length) return toast('Tidak ada stok menipis.');
       open('https://wa.me/?text=' + encodeURIComponent('Daftar belanja NBS KIOS:\n' + low.map(p => `- ${p.name} (sisa ${p.stock})`).join('\n')), '_blank');
     };

@@ -38,6 +38,11 @@ async function loadProducts() {
     all.push(...data);
     if (data.length < 1000) break;
   }
+  // Stok eceran = sisa batang + isi semua bungkus.
+  for (const p of all) {
+    const pack = p.pack_id && all.find(x => x.id === p.pack_id);
+    if (pack) p.stock += pack.stock * p.pack_size;
+  }
   products = all;
   // Sesuaikan keranjang bila stok berkurang atau barang dinonaktifkan di perangkat lain.
   if (!saving) for (const [id, qty] of cart) {

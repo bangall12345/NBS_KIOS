@@ -182,6 +182,8 @@ function editProduct(p) {
   $('pCost').value = p?.cost_price != null ? Number(p.cost_price) : '';
   $('pPrice').value = p?.sell_price != null ? Number(p.sell_price) : '';
   $('categoryList').innerHTML = [...new Set(products.map(x => x.category))].map(c => `<option value="${esc(c)}">`).join('');
+  $('pPack').innerHTML = '<option value="">Bukan eceran</option>' + products.filter(x => x.active && !x.pack_id && x.id !== p?.id).map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('');
+  $('pPack').value = p?.pack_id || ''; $('pPackSize').value = p?.pack_size || '';
   $('productModal').classList.add('open');
 }
 $('newProduct').onclick = () => editProduct(null);
@@ -193,6 +195,9 @@ onSubmit('productForm', async () => {
     min_stock: Number($('pMin').value), cost_price: Number($('pCost').value), sell_price: Number($('pPrice').value),
     updated_at: new Date().toISOString()
   };
+  row.pack_id = $('pPack').value || null;
+  row.pack_size = row.pack_id ? Number($('pPackSize').value) : null;
+  if (row.pack_id && !(row.pack_size >= 2)) return toast('Isi jumlah batang per bungkus.');
   if (!id) row.stock = Number($('pStock').value);
   if (row.sell_price < row.cost_price && !confirm('Harga jual lebih rendah dari harga modal. Tetap simpan?')) return;
   const file = $('pPhoto').files[0];
