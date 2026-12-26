@@ -1,4 +1,10 @@
 // Fungsi bersama halaman Kasir dan Admin.
+// Logout otomatis bila perangkat tidak dipakai selama 2 jam.
+const IDLE_MS = 2 * 60 * 60 * 1000, ACT_KEY = 'nbs_aktif';
+const idle = () => { try { const t = Number(localStorage.getItem(ACT_KEY)); return t > 0 && Date.now() - t > IDLE_MS; } catch (_) { return false; } };
+const touch = () => { try { localStorage.setItem(ACT_KEY, Date.now()); } catch (_) {} };
+if (idle()) { try { localStorage.removeItem(`sb-${new URL(window.NBS_SUPABASE_URL).hostname.split('.')[0]}-auth-token`); } catch (_) {} }
+touch();
 const sb = createNbsClient();
 const $ = id => document.getElementById(id);
 const rp = n => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(n) || 0);
@@ -54,3 +60,15 @@ document.querySelectorAll('tbody').forEach(body => {
   }))).observe(body, { childList: true });
 });
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(() => {}));
+
+async function checkIdle() {
+  if (!idle()) return touch();
+  const { data } = await sb.auth.getSession();
+  if (!data.session) return touch();
+  await sb.auth.signOut({ scope: 'local' });
+  location.replace('admin.html');
+}
+// Periksa dulu sebelum mencatat aktivitas, agar jeda panjang tetap terdeteksi.
+['pointerdown', 'keydown'].forEach(e => addEventListener(e, checkIdle, true));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && idle()) checkIdle(); });
+setInterval(() => { if (idle()) checkIdle(); }, 60000);

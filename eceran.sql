@@ -1,3 +1,4 @@
+do $$ begin if to_regclass('public.pos_members') is not null then raise exception 'Database sudah multi-toko. Jangan jalankan file lama ini.'; end if; end $$;
 -- Rokok eceran: batang diambil dari stok bungkus secara otomatis.
 alter table public.pos_products
   add column if not exists pack_id uuid references public.pos_products(id) on delete set null,

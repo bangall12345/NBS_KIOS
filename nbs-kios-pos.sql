@@ -1,3 +1,4 @@
+do $$ begin if to_regclass('public.pos_members') is not null then raise exception 'Database sudah multi-toko. Jangan jalankan file lama ini.'; end if; end $$;
 -- NBS KIOS — skema database kasir (versi 2).
 -- Jalankan SELURUH file di Supabase SQL Editor, setelah backup database.
 -- Aman dijalankan ulang: tidak menghapus tabel atau data.
