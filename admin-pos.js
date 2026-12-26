@@ -5,10 +5,12 @@ async function init() {
   const { data } = await sb.auth.getSession();
   if (!data.session) return showLogin();
   const { data: role, error } = await sb.from('user_roles').select('role').eq('user_id', data.session.user.id).maybeSingle();
-  if (error || role?.role !== 'admin') { await sb.auth.signOut(); showLogin(); return toast('Akun ini bukan admin.'); }
+  if (error) return toast(error.message);
+  if (role?.role !== 'admin') { $('loginPanel').hidden = true; $('storePanel').hidden = false; return; }
+  $('storePanel').hidden = true;
   const { data: aal, error: aalError } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
   if (aalError) return toast(aalError.message);
-  if (aal.currentLevel !== 'aal2') return showMfa().catch(e => toast(e.message));
+  if (aal.nextLevel === 'aal2' && aal.currentLevel !== 'aal2') return showMfa().catch(e => toast(e.message));
   $('loginPanel').hidden = $('mfaPanel').hidden = true;
   $('dashboard').hidden = false;
   await loadStoreInfo(); fillSettings();
@@ -398,3 +400,23 @@ onSubmit('settingsForm', async () => {
 });
 
 init();
+
+// ---------- Daftar: Google & OTP email ----------
+$('googleBtn').onclick = async () => {
+  const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+  if (error) toast(error.message);
+};
+onSubmit('otpForm', async () => {
+  const email = $('otpEmail').value.trim();
+  if ($('otpBox').hidden) {
+    must(await sb.auth.signInWithOtp({ email }));
+    $('otpBox').hidden = false; $('otpBtn').textContent = 'Verifikasi kode';
+    return toast('Kode dikirim. Cek email Anda.');
+  }
+  must(await sb.auth.verifyOtp({ email, token: $('otpCode').value.trim(), type: 'email' }));
+  await init();
+});
+onSubmit('storeForm', async () => {
+  must(await sb.rpc('pos_buat_toko', { p_nama: $('storeName').value.trim() }));
+  await init();
+});
