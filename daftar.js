@@ -4,6 +4,8 @@ const emailKey = 'nbs_signup_email';
 const show = step => { ['stepEmail','stepOtp','stepProfile'].forEach(id => $(id).hidden = id !== step); };
 const say = (message, bad = false) => { $('message').textContent = message; $('message').style.color = bad ? '#b42318' : 'inherit'; };
 
+const done = message => { show(null); say(message); };
+
 $('emailForm').onsubmit = async e => {
   e.preventDefault(); const email = $('email').value.trim().toLowerCase();
   const button = e.submitter; button.disabled = true; say('Mengirim OTP…');
@@ -31,12 +33,13 @@ $('profileForm').onsubmit = async e => {
   try {
     const { data: sessionData, error: sessionError } = await sb.auth.getSession();
     if (sessionError || !sessionData.session) throw sessionError || new Error('Sesi verifikasi tidak ditemukan. Silakan daftar ulang.');
+    const { error: passError } = await sb.auth.updateUser({ password: $('newPassword').value });
+    if (passError && passError.code !== 'same_password') throw passError;
     const nickname = $('nickname').value.trim(), storeName = $('storeName').value.trim();
     const { error } = await sb.rpc('pos_create_store_for_current_user', { p_nickname: nickname, p_store_name: storeName });
     if (error) throw new Error(error.message + ' — pastikan migrasi multi-penjual NBS KIOS sudah dipasang di Supabase.');
     sessionStorage.removeItem(emailKey);
-    say('Akun dan toko berhasil dibuat. Mengalihkan ke dashboard…');
-    setTimeout(() => location.replace('admin.html'), 700);
+    done('Akun dan toko berhasil dibuat. Dashboard penjual sedang disiapkan.');
   } catch (err) { say(err.message || 'Pembuatan toko gagal.', true); }
   finally { button.disabled = false; }
 };
@@ -44,7 +47,7 @@ $('profileForm').onsubmit = async e => {
 (async () => {
   const { data } = await sb.auth.getSession();
   if (data.session) {
-    const { data: membership } = await sb.from('store_members').select('store_id').eq('user_id', data.session.user.id).limit(1).maybeSingle();
-    if (membership?.store_id) location.replace('admin.html');
+    const { data: membership } = await sb.from('nbs_store_members').select('store_id').eq('user_id', data.session.user.id).limit(1).maybeSingle();
+    if (membership?.store_id) done('Toko Anda sudah terdaftar. Dashboard penjual sedang disiapkan.');
   }
 })();
