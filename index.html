@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0b3d2e">
+  <meta name="theme-color" content="#c6a45b">
   <title>NBS KIOS — Kasir</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
@@ -13,6 +13,7 @@
 <body>
 <main class="app">
   <header class="top">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
     <div class="brand"><div class="mark">N</div><div><b>NBS KIOS</b><small>Aplikasi Kasir &amp; Stok Barang</small></div></div>
     <div class="actions"><a class="btn" href="admin.html">Admin</a><button class="btn" id="logoutBtn">Keluar</button></div>
   </header>
@@ -48,6 +49,15 @@
     </aside>
   </section>
 </main>
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="side-drawer" id="sideDrawer" aria-label="Menu utama">
+<div class="drawer-head"><div class="drawer-mark">N</div><div><b>NBS KIOS</b><small>Premium Store System</small></div><button class="drawer-close" id="drawerClose" aria-label="Tutup menu">×</button></div>
+<div class="drawer-caption">MENU UTAMA</div>
+<a class="drawer-link active" href="index.html"><span>▦</span> Kasir <i>›</i></a>
+<a class="drawer-link" href="admin.html"><span>▤</span> Panel Admin <i>›</i></a>
+<button class="drawer-link" id="drawerRefresh"><span>↻</span> Perbarui stok <i>›</i></button>
+<div class="drawer-foot">NBS KIOS <small>Kasir • Stok • Laporan</small></div>
+</aside>
 <button class="cartbar" id="cartBar" type="button" hidden><span><small id="barCount"></small><b id="barTotal"></b></span><span>Bayar ›</span></button>
 <div id="toast" class="toast" role="status"></div>
 <div id="receipt" class="receipt">
@@ -60,5 +70,6 @@
 <script src="supabase-config.js"></script>
 <script src="common.js"></script>
 <script src="pos.js"></script>
+<script src="drawer.js"></script>
 </body>
 </html>
