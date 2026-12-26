@@ -11,7 +11,7 @@
 ## Cara memperbarui (urutannya penting)
 1. Backup database Supabase dan repository GitHub.
 2. Jalankan seluruh isi `nbs-kios-pos.sql` di Supabase SQL Editor. Data lama tidak dihapus.
-3. Upload semua file paket ini (termasuk folder `icons/`) ke root repository.
+3. Upload semua file paket ini (termasuk `icon-192.png` dan `icon-512.png`) ke root repository.
 4. **Hapus** dari repository: `script.js`, `style.css`, `components.html`, `login.html`,
    `supabase-migration.sql`, `supabase-stock-sync.sql`.
 5. Setelah GitHub Pages selesai deploy, tutup lalu buka lagi aplikasinya di semua perangkat.
