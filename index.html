@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#087b52">
+  <meta name="theme-color" content="#0b3d2e">
   <title>NBS KIOS — Kasir</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icons/icon-192.png">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="nbs-pos.css">
 </head>
 <body>
@@ -28,7 +28,7 @@
       <div class="categories" id="categories"></div>
       <div class="products" id="products"><div class="empty">Memuat barang…</div></div>
     </div>
-    <aside class="panel cart">
+    <aside class="panel cart" id="cartPanel">
       <div class="section-head"><h2>Keranjang</h2><button class="btn danger" id="clearCart">Kosongkan</button></div>
       <div id="cartList" class="cart-list"></div>
       <div class="totals">
@@ -48,6 +48,7 @@
     </aside>
   </section>
 </main>
+<button class="cartbar" id="cartBar" type="button" hidden><span><small id="barCount"></small><b id="barTotal"></b></span><span>Bayar ›</span></button>
 <div id="toast" class="toast" role="status"></div>
 <div id="receipt" class="receipt">
   <div class="receipt-box">

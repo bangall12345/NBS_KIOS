@@ -104,6 +104,8 @@ function renderTotals() {
   const { count, subtotal, total } = totals();
   const cash = $('payment').value === 'Tunai';
   $('itemCount').textContent = count;
+  $('barCount').textContent = `${count} barang`; $('barTotal').textContent = rp(total);
+  updateCartBar(count);
   $('subtotal').textContent = rp(subtotal);
   $('grandTotal').textContent = rp(total);
   $('cashBox').hidden = !cash;
@@ -119,6 +121,15 @@ $('quickCash').onclick = e => { const b = e.target.closest('[data-cash]'); if (b
 ['discount', 'paid'].forEach(id => $(id).addEventListener('input', renderTotals));
 $('discount').addEventListener('input', () => { clientRef = null; });
 $('payment').onchange = renderTotals;
+
+// Di HP keranjang ada di bawah daftar barang; bilah ini membawa kasir ke sana.
+let cartVisible = false;
+function updateCartBar(count = totals().count) {
+  $('cartBar').hidden = !count || cartVisible;
+  document.body.classList.toggle('has-cartbar', !!count);
+}
+new IntersectionObserver(([entry]) => { cartVisible = entry.isIntersecting; updateCartBar(); }).observe($('checkoutBtn'));
+$('cartBar').onclick = () => $('cartPanel').scrollIntoView();
 
 function resetSale() {
   cart.clear(); clientRef = null;

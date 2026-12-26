@@ -46,4 +46,11 @@ if ($('receipt')) {
   $('closeReceipt').onclick = () => $('receipt').classList.remove('open');
   $('printReceipt').onclick = () => window.print();
 }
+// Label kolom untuk tampilan kartu di HP.
+document.querySelectorAll('tbody').forEach(body => {
+  const heads = [...body.closest('table').querySelectorAll('th')].map(th => th.textContent);
+  new MutationObserver(() => body.querySelectorAll('tr').forEach(tr => [...tr.children].forEach((td, i) => {
+    if (!td.colSpan || td.colSpan === 1) td.dataset.label = heads[i];
+  }))).observe(body, { childList: true });
+});
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(() => {}));
