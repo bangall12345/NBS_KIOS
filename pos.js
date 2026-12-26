@@ -10,7 +10,7 @@ async function init() {
   const { data: role } = await sb.from('user_roles').select('role').eq('user_id', me.id).maybeSingle();
   if (role?.role !== 'admin') return location.replace('admin.html');
   const { data: aal } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
-  if (!aal || (aal.nextLevel === 'aal2' && aal.currentLevel !== 'aal2')) return location.replace('admin.html');
+  if (aal?.currentLevel !== 'aal2') return location.replace('admin.html');
   $('userLabel').textContent = me.email || 'Admin';
   restoreCart();
   await Promise.all([loadStoreInfo(), loadProducts()]);
