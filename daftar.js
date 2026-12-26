@@ -39,7 +39,7 @@ $('profileForm').onsubmit = async e => {
     const { error } = await sb.rpc('pos_create_store_for_current_user', { p_nickname: nickname, p_store_name: storeName });
     if (error) throw new Error(error.message + ' — pastikan migrasi multi-penjual NBS KIOS sudah dipasang di Supabase.');
     sessionStorage.removeItem(emailKey);
-    done('Akun dan toko berhasil dibuat. Dashboard penjual sedang disiapkan.');
+    location.replace('admin.html');
   } catch (err) { say(err.message || 'Pembuatan toko gagal.', true); }
   finally { button.disabled = false; }
 };
@@ -47,7 +47,7 @@ $('profileForm').onsubmit = async e => {
 (async () => {
   const { data } = await sb.auth.getSession();
   if (data.session) {
-    const { data: membership } = await sb.from('nbs_store_members').select('store_id').eq('user_id', data.session.user.id).limit(1).maybeSingle();
-    if (membership?.store_id) done('Toko Anda sudah terdaftar. Dashboard penjual sedang disiapkan.');
+    const { data: membership } = await sb.from('pos_members').select('store_id').eq('user_id', data.session.user.id).limit(1).maybeSingle();
+    if (membership?.store_id) location.replace('admin.html');
   }
 })();

@@ -21,7 +21,7 @@ function toast(text) {
 
 let storeInfo = { store_name: 'NBS KIOS', address: '', phone: '', footer: 'Terima kasih telah berbelanja.' };
 async function loadStoreInfo() {
-  const { data } = await sb.from('pos_settings').select('*').eq('id', 1).maybeSingle();
+  const { data } = await sb.from('pos_settings').select('*').maybeSingle();
   if (data) storeInfo = data;
 }
 
