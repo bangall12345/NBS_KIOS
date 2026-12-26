@@ -6,10 +6,11 @@
   <meta name="theme-color" content="#c6a45b">
   <title>NBS KIOS — Admin</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon-192.png">
-  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" href="icon-192.png?v=2">
+  <link rel="apple-touch-icon" href="icon-192.png?v=2">
   <link rel="stylesheet" href="nbs-pos.css">
   <link rel="stylesheet" href="anim.css">
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <main class="app">
@@ -66,7 +67,7 @@
     <section id="view-photo" class="view panel">
       <h2>Foto Barang &amp; Stok Masuk</h2>
       <form id="photoForm" class="form-grid stock-form">
-        <label class="wide photo-pick"><span>📷 Ambil foto barang</span><input id="photoFile" type="file" accept="image/*" capture="environment" required><img id="photoPreview" alt="Pratinjau foto" hidden></label>
+        <label class="wide photo-pick"><span>🖼️ Pilih foto dari galeri</span><input id="photoFile" type="file" accept="image/*" required><img id="photoPreview" alt="Pratinjau foto" hidden></label>
         <label class="wide">Barang<select id="photoProduct" class="field"></select></label>
         <div id="photoNew" class="wide form-grid">
           <label class="wide">Nama barang<input id="photoName" class="field"></label>
@@ -146,14 +147,14 @@
 <aside class="side-drawer" id="sideDrawer" aria-label="Menu admin">
 <div class="drawer-head"><div class="drawer-mark">N</div><div><b>NBS KIOS</b><small>Premium Admin</small></div><button class="drawer-close" id="drawerClose" aria-label="Tutup menu">×</button></div>
 <div class="drawer-caption">MENU PENGELOLAAN</div>
-<button class="drawer-link active" data-view="inventory"><span>▦</span> Kelola Barang <i>›</i></button>
+<button class="drawer-link active" data-view="inventory"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 20v-5h4v5"/></svg></span> Kelola Barang <i>›</i></button>
 <button class="drawer-link" data-view="photo"><span>▧</span> Foto Stok <i>›</i></button>
 <button class="drawer-link" data-view="stock"><span>↥</span> Stok Masuk <i>›</i></button>
 <button class="drawer-link" data-view="sales"><span>◷</span> Penjualan <i>›</i></button>
 <button class="drawer-link" data-view="expenses"><span>−</span> Pengeluaran <i>›</i></button>
 <button class="drawer-link" data-view="reports"><span>▥</span> Laporan <i>›</i></button>
 <button class="drawer-link" data-view="settings"><span>⚙</span> Pengaturan Struk <i>›</i></button>
-<a class="drawer-link" href="index.html"><span>⌂</span> Kembali ke Kasir <i>›</i></a>
+<a class="drawer-link" href="index.html"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 20v-5h4v5"/></svg></span> Kembali ke Kasir <i>›</i></a>
 <div class="drawer-foot">NBS KIOS <small>Premium Store System</small></div>
 </aside>
 
@@ -161,6 +162,7 @@
   <div class="modal">
     <div class="section-head"><h2 id="modalTitle">Tambah Barang</h2><button class="btn" id="closeModal" type="button">✕</button></div>
     <form id="productForm" class="form-grid">
+      <label class="wide">🖼️ Foto produk (dari galeri)<input id="pPhoto" class="field" type="file" accept="image/*"></label>
       <input id="pId" type="hidden">
       <label class="wide">Nama barang<input id="pName" class="field" required></label>
       <label>Kategori<input id="pCategory" class="field" required list="categoryList" placeholder="Minuman / Sembako"></label><datalist id="categoryList"></datalist>
@@ -184,6 +186,7 @@
 <script src="supabase-config.js"></script>
 <script src="common.js"></script>
 <script src="admin-pos.js"></script>
+<script src="fitur.js"></script>
 <script src="drawer.js"></script>
 </body>
 </html>

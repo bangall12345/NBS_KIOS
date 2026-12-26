@@ -116,8 +116,8 @@ function renderProducts() {
   const q = $('productSearch').value.trim().toLowerCase(), filter = $('productFilter').value;
   const rows = products.filter(p => (filter === 'inactive' ? !p.active : p.active) && (filter !== 'low' || p.stock <= p.min_stock)
     && `${p.name} ${p.category} ${p.barcode || ''}`.toLowerCase().includes(q));
-  $('productRows').innerHTML = rows.map(p => `<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.category)}</td><td>${esc(p.barcode || '-')}</td>
-    <td class="${p.stock <= p.min_stock ? 'low' : ''}">${p.stock}</td><td>${rp(p.cost_price)}</td><td>${rp(p.sell_price)}</td>
+  $('productRows').innerHTML = rows.map(p => `<tr><td>${p.image_url ? `<img class="thumb" src="${esc(p.image_url)}" alt="">` : `<span class="thumb">${esc(p.name.slice(0, 1).toUpperCase())}</span>`}<b>${esc(p.name)}</b></td><td>${esc(p.category)}</td><td>${esc(p.barcode || '-')}</td>
+    <td class="${p.stock <= p.min_stock ? 'low' : ''}">${p.active ? `<button type="button" class="stok-btn" data-stock="${p.id}">${p.stock} ＋</button>` : p.stock}</td><td>${rp(p.cost_price)}</td><td>${rp(p.sell_price)}</td>
     <td><button class="btn" data-edit="${p.id}">Edit</button> <button class="btn ${p.active ? 'danger' : ''}" data-toggle="${p.id}">${p.active ? 'Nonaktifkan' : 'Aktifkan'}</button></td></tr>`).join('')
     || '<tr><td colspan="7">Tidak ada barang.</td></tr>';
 }
@@ -125,6 +125,7 @@ $('productSearch').oninput = $('productFilter').onchange = renderProducts;
 $('lowCard').onclick = () => { $('productFilter').value = 'low'; document.querySelector('[data-view="inventory"]').click(); renderProducts(); };
 $('productRows').onclick = async e => {
   const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.stock) return addStock(products.find(x => x.id === b.dataset.stock));
   const p = products.find(x => x.id === (b.dataset.edit || b.dataset.toggle));
   if (b.dataset.edit) return editProduct(p);
   if (p.active && !confirm(`Nonaktifkan "${p.name}"? Riwayat penjualan tidak dihapus.`)) return;
@@ -132,6 +133,44 @@ $('productRows').onclick = async e => {
   if (error) return toast(error.message);
   await loadProducts();
 };
+
+// Ketuk angka stok untuk langsung menambah.
+function addStock(p) {
+  const s = document.createElement('div');
+  s.className = 'sheet';
+  s.innerHTML = `<div><h2>${esc(p.name)}</h2><p class="muted">Stok sekarang ${p.stock}. Tambah berapa?</p>
+    <input class="field" type="number" min="1" max="100000" inputmode="numeric" value="1">
+    <div class="row">${[5, 10, 20, 50].map(n => `<button class="btn" data-n="${n}">${n}</button>`).join('')}</div>
+    <div class="row"><button class="btn" data-x>Batal</button><button class="btn primary" data-ok>Tambah stok</button></div></div>`;
+  const input = s.querySelector('input');
+  s.onclick = async e => {
+    if (e.target === s || e.target.matches('[data-x]')) return s.remove();
+    if (e.target.dataset.n) input.value = e.target.dataset.n;
+    if (!e.target.matches('[data-ok]')) return;
+    const qty = Number(input.value);
+    if (!Number.isInteger(qty) || qty < 1) return toast('Isi jumlah minimal 1.');
+    e.target.disabled = true;
+    const { data, error } = await sb.rpc('pos_record_stock_in', { p_product_id: p.id, p_quantity: qty });
+    if (error) { e.target.disabled = false; return toast('Gagal: ' + error.message); }
+    s.remove();
+    toast(`${p.name}: stok sekarang ${data[0].new_stock}.`);
+    await loadProducts();
+  };
+  document.body.append(s);
+}
+
+// Perkecil foto lalu unggah, hasilnya alamat foto.
+async function uploadPhoto(file) {
+  const image = await createImageBitmap(file);
+  const scale = Math.min(1, 800 / Math.max(image.width, image.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(image.width * scale); canvas.height = Math.round(image.height * scale);
+  canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise(done => canvas.toBlob(done, 'image/jpeg', 0.8));
+  const path = crypto.randomUUID() + '.jpg';
+  must(await sb.storage.from('pos-images').upload(path, blob, { contentType: 'image/jpeg' }));
+  return sb.storage.from('pos-images').getPublicUrl(path).data.publicUrl;
+}
 
 function editProduct(p) {
   $('productForm').reset();
@@ -156,6 +195,8 @@ onSubmit('productForm', async () => {
   };
   if (!id) row.stock = Number($('pStock').value);
   if (row.sell_price < row.cost_price && !confirm('Harga jual lebih rendah dari harga modal. Tetap simpan?')) return;
+  const file = $('pPhoto').files[0];
+  if (file) row.image_url = await uploadPhoto(file);
   const { error } = id ? await sb.from('pos_products').update(row).eq('id', id) : await sb.from('pos_products').insert(row);
   if (error) return toast(error.code === '23505' ? 'Barcode sudah dipakai barang lain (cek juga barang nonaktif).' : error.message);
   $('productModal').classList.remove('open');
