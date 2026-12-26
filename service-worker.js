@@ -1,4 +1,4 @@
-const CACHE = 'nbs-kios-pos-v13';
+const CACHE = 'nbs-kios-pos-v14';
 const FILES = ['./', './index.html', './admin.html', './nbs-pos.css', './common.js', './pos.js', './drawer.js', './anim.js', './anim.css', './theme.css', './fitur.js', './logo-nbs.jpg', './admin-pos.js',
   './supabase-config.js', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));

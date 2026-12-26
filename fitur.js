@@ -32,23 +32,6 @@
     document.getElementById('cartList').before(box);
     draw();
 
-    // Cari barang dengan suara.
-    const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (Speech) {
-      const mic = el('button', 'btn', '🎤 Cari suara');
-      mic.onclick = () => {
-        const r = new Speech();
-        r.lang = 'id-ID';
-        r.onresult = e => {
-          const s = document.getElementById('search');
-          s.value = e.results[0][0].transcript.replace(/\.$/, '');
-          s.dispatchEvent(new Event('input'));
-        };
-        r.onerror = () => toast('Suara tidak terbaca. Cek izin mikrofon.');
-        r.start();
-      };
-      document.getElementById('refreshBtn').before(mic);
-    }
     return;
   }
 
