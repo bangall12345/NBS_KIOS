@@ -1,0 +1,23 @@
+@keyframes naik{from{transform:translateY(100%)}to{transform:none}}
+@keyframes lompat{40%{transform:translateY(-6px) scale(1.15)}70%{transform:translateY(1px)}}
+.botnav,.share-btn{display:none}
+.receipt.open .receipt-actions .share-btn{display:block}
+.receipt.open .receipt-box{animation:naik .45s cubic-bezier(.2,1.25,.4,1)}
+.btn:active,.tab:active,.products>*:active{transform:scale(.95)}
+.btn,.tab,.products>*{transition:transform .18s}
+.tab.active{animation:lompat .4s}
+@media(max-width:900px){
+ .botnav{display:flex;position:fixed;z-index:16;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));gap:4px;padding:6px;border-radius:24px;background:#30291e;box-shadow:0 12px 30px -10px #0008}
+ .botnav button{flex:1;display:flex;justify-content:center;align-items:center;gap:6px;height:46px;border:0;border-radius:18px;background:none;color:#cfc6b3;font-weight:700;transition:flex .45s cubic-bezier(.2,1.5,.4,1),background .25s}
+ .botnav i{font-style:normal;font-size:19px}
+ .botnav span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .35s}
+ .botnav .on{flex:2.3;background:#f0dfb4;color:#30291e}
+ .botnav .on span{max-width:100px}
+ .botnav .on i{animation:lompat .5s}
+ body{padding-bottom:84px}
+ body.has-cartbar{padding-bottom:164px}
+ .cartbar:not([hidden]){bottom:calc(82px + env(safe-area-inset-bottom));animation:naik .4s}
+ .toast{bottom:170px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media print{.botnav,.share-btn{display:none!important}}

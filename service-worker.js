@@ -1,5 +1,5 @@
-const CACHE = 'nbs-kios-pos-v6';
-const FILES = ['./', './index.html', './admin.html', './nbs-pos.css', './common.js', './pos.js', './drawer.js', './admin-pos.js',
+const CACHE = 'nbs-kios-pos-v7';
+const FILES = ['./', './index.html', './admin.html', './nbs-pos.css', './common.js', './pos.js', './drawer.js', './anim.js', './anim.css', './admin-pos.js',
   './supabase-config.js', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
