@@ -8,7 +8,7 @@ async function init() {
   if (error || role?.role !== 'admin') { await sb.auth.signOut(); showLogin(); return toast('Akun ini bukan admin.'); }
   const { data: aal, error: aalError } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
   if (aalError) return toast(aalError.message);
-  if (aal.currentLevel !== 'aal2') return showMfa().catch(e => toast(e.message));
+  if (aal.nextLevel === 'aal2' && aal.currentLevel !== 'aal2') return showMfa().catch(e => toast(e.message));
   $('loginPanel').hidden = $('mfaPanel').hidden = true;
   $('dashboard').hidden = false;
   await loadStoreInfo(); fillSettings();
