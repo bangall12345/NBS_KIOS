@@ -1,15 +1,28 @@
 <!doctype html>
-<html lang="id">
-<head>
+<html lang="id"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Admin Utama — NBS KIOS</title>
-<link rel="stylesheet" href="nbs-pos.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="glass.css">
-</head>
-<body><main style="max-width:640px;margin:auto;padding:16px">
-<h1>Admin Utama</h1>
-<p id="info">Memuat…</p>
-<div id="list"></div>
-<p><a href="admin.html">Ke dashboard toko</a></p>
+<meta name="theme-color" content="#0f0d0a"><title>Admin Utama — NBS KIOS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--g:#e3c67e;--t:#f5efe0;--m:#a39a86;--line:#e3c67e33}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#3a2f17,#0f0d0a 55%) fixed;color:var(--t);font:15px 'Plus Jakarta Sans',sans-serif}
+main{max-width:640px;margin:auto;padding:18px 16px 40px}header{display:flex;gap:12px;align-items:center}header img{width:48px;border-radius:14px}header a{margin-left:auto;color:var(--g);text-decoration:none}
+h1{margin:0;font-size:22px;color:var(--g)}small,.m{color:var(--m)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.box,article{background:linear-gradient(145deg,#231e14,#15120d);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 10px 30px #0008}
+.box b{display:block;font-size:21px;color:var(--g)}.wide{grid-column:1/-1}
+input,select,button{font:inherit;border-radius:12px;border:1px solid var(--line);background:#1a160f;color:var(--t);padding:10px 12px}
+input,select{width:100%;margin-bottom:8px}button{font-weight:600}button.gold{background:linear-gradient(135deg,#f2dc9c,#b8923f);color:#1a1408;border:0}button.red{color:#ff9b8a}
+article{margin-top:12px}article h3{margin:0}.badge{float:right;font-size:12px;padding:3px 10px;border-radius:20px;border:1px solid;color:#8fe0a8}.badge.off{color:#ff9b8a}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+</style></head>
+<body><main>
+<header><img src="icon-192.png" alt=""><div><h1>Admin Utama</h1><small>Pusat kendali NBS KIOS</small></div><a href="admin.html">Toko ›</a></header>
+<div class="grid" id="stats"></div>
+<input id="cari" type="search" placeholder="Cari nama toko atau email">
+<select id="filter"><option value="semua">Semua toko</option><option value="aktif">Aktif</option><option value="mati">Nonaktif / habis</option><option value="omzet">Urutkan omzet tertinggi</option></select>
+<div class="row"><button id="muat">Muat ulang</button><button id="unduh" class="gold">Unduh CSV</button></div>
+<p id="info" class="m">Memuat…</p><div id="list"></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script><script src="supabase-config.js"></script><script src="admin-utama.js"></script>
 </body></html>
